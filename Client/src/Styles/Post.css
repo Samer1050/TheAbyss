@@ -1,0 +1,303 @@
+.post-card {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 18px;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 400px;
+  min-height: 450px;
+  color: #fff;
+  transition: box-shadow 0.2s;
+  font-family: 'Cinzel', 'Trajan Pro', serif;
+  display: flex;
+  flex-direction: column;
+}
+.post-card:hover {
+  box-shadow: 0 8px 32px rgba(30, 64, 175, 0.18);
+}
+.post-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.post-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 6px #b08dda88, 0 0 2px #ffffff;
+  margin: 0;
+}
+.post-user {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 1rem;
+  color: rgb(138, 137, 138);
+  font-weight: 700;
+}
+
+.post-user .profile-pic-span {
+  margin-left: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.post-user .username-span {
+  font-family: 'Cinzel', 'Trajan Pro', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #bfa76a 0%, #e0eec6 50%, #7fb685 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 10px #7fb68588, 0 0 2px #fff, 0 0 6px #bfa76a88;
+  letter-spacing: 0.04em;
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+}
+
+.post-date {
+  font-size: 0.9rem;
+  color: #888;
+}
+.post-content {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #d0d0d0;
+  background: none;
+}
+.post-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 12px rgba(30, 64, 175, 0.10);
+}
+.post-video {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 12px rgba(30, 64, 175, 0.10);
+}
+
+.post-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(30, 64, 175, 0.12);
+    font-size: 0.95rem;
+    color: #000000;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+
+  .post-footer-left {
+    flex: 1;
+  }
+
+  .post-footer-right {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+  }
+
+  .like-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1.5rem;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .like-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .like-button.liked {
+    background: rgba(255, 102, 102, 0.2);
+    border-color: rgba(255, 102, 102, 0.4);
+    color: #ff6666;
+  }
+
+  .like-button.liked:hover {
+    background: rgba(255, 102, 102, 0.3);
+    border-color: rgba(255, 102, 102, 0.6);
+  }
+
+  .like-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .like-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .like-count {
+    font-weight: 600;
+    min-width: 1.5rem;
+    text-align: center;
+  }
+
+  /* Ghost/glassy delete button with burgundy accent */
+  .post-delete-btn {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(139,38,53,0.18); /* soft burgundy border */
+    color: #8c374f; /* burgundy text/icon */
+    padding: 0.42rem 0.85rem;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    height: 34px;
+    gap: 0.45rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .post-delete-btn .icon {
+    display: inline-block;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: rgb(107, 19, 19); /* inherit the burgundy accent */
+  }
+
+  .post-delete-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(180deg, rgba(140,55,79,0.06), rgba(140,55,79,0.02));
+    box-shadow: 0 12px 28px rgba(140,55,79,0.12);
+    border-color: rgba(140,55,79,0.28);
+    /* keep parent color unchanged so icon can be targeted separately */
+    color: rgb(84, 15, 15);
+  }
+
+  /* Make the icon a clearer red on hover while keeping button background subtle */
+  .post-delete-btn:hover .icon {
+    color: #de3636; /* clearer red */
+  }
+
+  .post-delete-btn:active { transform: translateY(-1px); }
+
+  .post-delete-btn:focus-visible {
+    outline: 3px solid rgba(140,55,79,0.14);
+    outline-offset: 3px;
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .post-delete-btn,
+    .post-delete-btn:hover,
+    .post-delete-btn:active {
+      transition: none;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+/* Mobile Media Queries for Posts */
+@media (max-width: 800px) {
+  .post-card {
+    margin: 1rem 0.5rem;
+    padding: 1.5rem;
+    max-width: calc(100vw - 18rem);
+  }
+
+  .post-title {
+    font-size: 1.5rem;
+  }
+
+  .post-user .username-span {
+    font-size: 0.95rem;
+  }
+
+  .post-content {
+    font-size: 1rem;
+  }
+
+  .post-image, .post-video {
+    max-height: 250px;
+    border-radius: 0.75rem;
+  }
+
+  .post-footer {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .post-footer-right {
+    width: 100%;
+  }
+
+  .like-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .post-delete-btn {
+    width: 100%;
+    justify-content: center;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-card {
+    margin: 0.5rem 0.25rem;
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .post-title {
+    font-size: 1.25rem;
+  }
+
+  .post-user .username-span {
+    font-size: 0.85rem;
+  }
+
+  .post-content {
+    font-size: 0.9rem;
+  }
+
+  .post-image, .post-video {
+    max-height: 200px;
+  }
+
+  .like-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .post-delete-btn {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+    height: auto;
+  }
+}

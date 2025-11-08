@@ -1,0 +1,163 @@
+.sidebar {
+       position: fixed;
+       top: 0;
+       left: 0;
+       height: 100vh;
+       width: 300px;
+       background:
+	       radial-gradient(ellipse at 20% 30%, rgba(220, 40, 60, 0.07) 0%, transparent 60%),
+	       radial-gradient(ellipse at 80% 80%, rgba(30, 40, 120, 0.08) 0%, transparent 65%),
+	       linear-gradient(120deg, rgba(26,26,58,0.70) 0%, rgba(42,26,63,0.60) 30%, rgba(145,43,59,0.45) 65%, rgba(26,26,58,0.60) 100%);
+       box-shadow: 2px 0 12px rgba(30, 64, 175, 0.12);
+       padding: 2rem 1rem;
+       z-index: 1201;
+       transform: translateX(-100%);
+       transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.sidebar.open {
+	transform: translateX(0);
+}
+.sidebar nav ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.sidebar nav ul li {
+	margin-bottom: 2rem;
+}
+.sidebar nav ul li a {
+	color: #ffffff;
+	font-size: 1.2rem;
+	text-decoration: none;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	padding: 0.8rem 1.2rem;
+	border-radius: 10px;
+	display: block;
+	position: relative;
+	overflow: hidden;
+	background: transparent;
+}
+
+.sidebar nav ul li a::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+	transition: left 0.5s ease;
+}
+
+.sidebar nav ul li a:hover {
+	color: #ffffff;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(139, 38, 53, 0.3));
+	text-shadow: 
+		0 0 5px rgba(255, 255, 255, 0.8),
+		0 0 10px rgba(255, 255, 255, 0.4);
+	box-shadow: 
+		0 4px 15px rgba(139, 38, 53, 0.3),
+		inset 0 1px 0 rgba(255, 255, 255, 0.2);
+	transform: translateX(5px) scale(1.02);
+}
+
+.sidebar nav ul li a:hover::before {
+	left: 100%;
+}
+.logout-btn {
+	background: linear-gradient(135deg, #8b2635 0%, #6b2737 50%, #4a1e2e 100%);
+	color: #fff;
+	border: none;
+	padding: 0.8rem 1.5rem;
+	border-radius: 10px;
+	font-size: 1rem;
+	cursor: pointer;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	position: relative;
+	overflow: hidden;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+	box-shadow: 
+		0 4px 15px rgba(139, 38, 53, 0.3),
+		inset 0 1px 0 rgba(255, 255, 255, 0.2);
+	margin-top: 2rem;
+ margin-left: 0.8rem;
+}
+
+.logout-btn::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+	transition: left 0.5s ease;
+}
+
+.logout-btn:hover {
+	background: linear-gradient(135deg, #a73039 0%, #8b2635 50%, #6b2737 100%);
+	transform: translateY(-2px) scale(1.05);
+	box-shadow: 
+		0 6px 20px rgba(139, 38, 53, 0.5),
+		inset 0 1px 0 rgba(255, 255, 255, 0.3);
+	text-shadow: 
+		0 0 5px rgba(255, 255, 255, 0.8),
+		0 0 10px rgba(255, 255, 255, 0.4),
+		0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.logout-btn:hover::before {
+	left: 100%;
+}
+
+.logout-btn:active {
+        transform: translateY(-1px) scale(1.02);
+        box-shadow:
+                0 3px 10px rgba(139, 38, 53, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile Media Queries for Sidebar */
+@media (max-width: 768px) {
+	.sidebar {
+		width: 280px;
+		padding: 1.5rem 0.75rem;
+	}
+
+	.sidebar nav ul li {
+		margin-bottom: 1.5rem;
+	}
+
+	.sidebar nav ul li a {
+		font-size: 1.1rem;
+		padding: 0.7rem 1rem;
+	}
+
+	.logout-btn {
+		font-size: 1rem;
+		padding: 0.7rem 1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.sidebar {
+		width: 260px;
+		padding: 1.25rem 0.5rem;
+	}
+
+	.sidebar nav ul li {
+		margin-bottom: 1.25rem;
+	}
+
+	.sidebar nav ul li a {
+		font-size: 1rem;
+		padding: 0.6rem 0.85rem;
+	}
+
+	.logout-btn {
+		font-size: 0.95rem;
+		padding: 0.6rem 0.85rem;
+	}
+}

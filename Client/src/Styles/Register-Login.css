@@ -1,0 +1,147 @@
+h1 {
+  font-size: 44px;
+    font-weight: bold;
+    margin-bottom: 100px;
+    text-align: center;
+}
+
+.form-unique {
+  background: linear-gradient(135deg, #97465dff 0%, #582032ff 50%, #0f0508 100%);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(139, 38, 53, 0.4);
+  padding: 2rem 2.5rem;
+  max-width: 400px;
+  margin: 3rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border: 2px solid rgba(139, 38, 53, 0.6);
+}
+
+.form-unique input,
+.form-unique textarea {
+  background: rgba(255,255,255,0.25);
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  color: #222;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.form-unique input:focus,
+.form-unique textarea:focus {
+  background: rgba(255,255,255,0.4);
+}
+
+.form-unique button {
+  background: linear-gradient(90deg, #6b2737 0%, #8b2635 100%);
+  color: #fff;
+  border: 2px solid #97465d;
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(139, 38, 53, 0.18);
+}
+
+.form-unique button:hover {
+  background: linear-gradient(90deg, #8b2635 0%, #a73039 100%);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(139, 38, 53, 0.28);
+}
+
+.form-unique input::placeholder,
+.form-unique textarea::placeholder {
+  color: #000000;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.form-unique input::-webkit-input-placeholder,
+.form-unique textarea::-webkit-input-placeholder {
+  color: #000000;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.form-unique input::-moz-placeholder,
+.form-unique textarea::-moz-placeholder {
+  color: #c084fc;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.form-unique input:-ms-input-placeholder,
+.form-unique textarea:-ms-input-placeholder {
+  color: #c084fc;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+/* Mobile Media Queries for Auth Forms */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+    margin-bottom: 60px;
+  }
+
+  .form-unique {
+    max-width: calc(100vw - 2rem);
+    margin: 2rem 1rem;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(135deg, #97465dff 0%, #582032ff 60%, #0f0508 100%);
+    box-shadow: 0 8px 24px rgba(139, 38, 53, 0.32);
+    border: 2px solid rgba(139, 38, 53, 0.5);
+  }
+
+  .form-unique input,
+  .form-unique textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 0.75rem 0.9rem;
+  }
+
+  .form-unique button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    background: linear-gradient(90deg, #6b2737 0%, #8b2635 100%);
+    border: 2px solid #97465d;
+    box-shadow: 0 4px 16px rgba(139, 38, 53, 0.18);
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+
+  .form-unique {
+    max-width: calc(100vw - 1rem);
+    margin: 1.5rem 0.5rem;
+    padding: 1.5rem 1.25rem;
+    gap: 1rem;
+    background: linear-gradient(135deg, #97465dff 0%, #582032ff 70%, #0f0508 100%);
+    box-shadow: 0 6px 18px rgba(139, 38, 53, 0.28);
+    border: 2px solid rgba(139, 38, 53, 0.4);
+  }
+
+  .form-unique input,
+  .form-unique textarea {
+    padding: 0.7rem 0.85rem;
+    font-size: 16px;
+  }
+
+  .form-unique button {
+    padding: 0.875rem;
+    font-size: 0.95rem;
+    background: linear-gradient(90deg, #6b2737 0%, #8b2635 100%);
+    border: 2px solid #97465d;
+    box-shadow: 0 4px 16px rgba(139, 38, 53, 0.18);
+  }
+}

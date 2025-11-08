@@ -1,0 +1,233 @@
+/* Cyberpunk Collection Component Styling */
+.collection-container {
+ padding: 0;
+ margin: 0;
+}
+
+.collection-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+ gap: 2rem;
+ padding: 2rem 0;
+}
+
+.collection-item {
+ background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(139, 92, 246, 0.1) 100%);
+ border: 2px solid rgba(139, 92, 246, 0.3);
+ border-radius: 1rem;
+ padding: 1.5rem;
+ transition: all 0.3s ease;
+ position: relative;
+ overflow: hidden;
+ backdrop-filter: blur(10px);
+}
+
+.collection-item::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 2px;
+ background: linear-gradient(90deg, transparent, #8b5cf6, transparent);
+ transition: left 0.5s ease;
+}
+
+.collection-item:hover::before {
+ left: 100%;
+}
+
+.collection-item:hover {
+ border-color: rgba(139, 92, 246, 0.6);
+ transform: translateY(-5px);
+ box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+}
+
+.collection-item-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ margin-bottom: 1rem;
+}
+
+.collection-item-title {
+ font-family: 'Orbitron', 'Courier New', monospace;
+ font-size: 1.3rem;
+ font-weight: bold;
+ color: #fff;
+ margin: 0;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+}
+
+.collection-rarity {
+ padding: 0.3rem 0.8rem;
+ border-radius: 1rem;
+ font-size: 0.8rem;
+ font-weight: bold;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ font-family: 'Orbitron', 'Courier New', monospace;
+}
+
+.rarity-common {
+ background: rgba(156, 163, 175, 0.2);
+ color: #9ca3af;
+ border: 1px solid rgba(156, 163, 175, 0.3);
+}
+
+.rarity-uncommon {
+ background: rgba(34, 197, 94, 0.2);
+ color: #22c55e;
+ border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.rarity-rare {
+ background: rgba(59, 130, 246, 0.2);
+ color: #3b82f6;
+ border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.rarity-legendary {
+ background: rgba(168, 85, 247, 0.2);
+ color: #a855f7;
+ border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.rarity-mythic {
+ background: linear-gradient(45deg, rgba(251, 191, 36, 0.2), rgba(239, 68, 68, 0.2));
+ color: #fbbf24;
+ border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.collection-image {
+ width: 100%;
+ height: 200px;
+ object-fit: cover;
+ border-radius: 0.5rem;
+ margin: 1rem 0;
+ border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.collection-description {
+ color: rgba(255, 255, 255, 0.8);
+ font-size: 0.95rem;
+ line-height: 1.5;
+ margin-bottom: 1rem;
+}
+
+.collection-meta {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1rem;
+ margin: 1rem 0;
+}
+
+.meta-item {
+ background: rgba(0, 0, 0, 0.4);
+ padding: 0.8rem;
+ border-radius: 0.5rem;
+ border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.meta-label {
+ display: block;
+ color: rgba(139, 92, 246, 0.8);
+ font-size: 0.8rem;
+ font-weight: bold;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ margin-bottom: 0.3rem;
+ font-family: 'Orbitron', 'Courier New', monospace;
+}
+
+.meta-value {
+ color: #fff;
+ font-weight: bold;
+ font-family: 'Orbitron', 'Courier New', monospace;
+}
+
+.meta-price {
+ color: #10b981;
+ text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+.collection-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-top: 1rem;
+}
+
+.collection-tag {
+ background: rgba(139, 92, 246, 0.1);
+ color: rgba(139, 92, 246, 0.8);
+ padding: 0.3rem 0.6rem;
+ border-radius: 1rem;
+ font-size: 0.8rem;
+ border: 1px solid rgba(139, 92, 246, 0.2);
+ font-family: 'Orbitron', 'Courier New', monospace;
+}
+
+.loading-container,
+.error-container,
+.empty-container {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 4rem 2rem;
+ text-align: center;
+}
+
+.loading-text {
+ color: rgba(139, 92, 246, 0.8);
+ font-size: 1.2rem;
+ font-family: 'Orbitron', 'Courier New', monospace;
+ animation: pulse 2s ease-in-out infinite;
+}
+
+.error-text {
+ color: #ef4444;
+ font-size: 1.1rem;
+ font-family: 'Orbitron', 'Courier New', monospace;
+}
+
+.empty-text {
+ color: rgba(255, 255, 255, 0.6);
+ font-size: 1.1rem;
+ font-family: 'Orbitron', 'Courier New', monospace;
+}
+
+.empty-subtitle {
+ color: rgba(139, 92, 246, 0.6);
+ font-size: 0.9rem;
+ margin-top: 0.5rem;
+ font-family: 'Orbitron', 'Courier New', monospace;
+}
+
+@keyframes pulse {
+ 0%, 100% { opacity: 0.6; }
+ 50% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+ .collection-grid {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1rem 0;
+ }
+
+ .collection-item {
+  padding: 1rem;
+ }
+
+ .collection-meta {
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+ }
+
+ .collection-item-title {
+  font-size: 1.1rem;
+ }
+}

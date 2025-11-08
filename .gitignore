@@ -1,0 +1,46 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env files
+.env
+.env.*
+
+# Build / output
+dist/
+build/
+out/
+.vite/
+**/dist/
+**/build/
+
+# VScode / editors
+.vscode/
+.idea/
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests / coverage
+coverage/
+.nyc_output/
+
+# Misc caches
+.cache/
+.parcel-cache/
+
+# Uploaded files (server) - optional: remove if you actually want uploads in repo
+Server/uploads/
+
+# Ignore lockfiles if you purposely don't want them pushed uncomment next line
+# package-lock.json
+# yarn.lock

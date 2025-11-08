@@ -1,0 +1,263 @@
+/* Subtle animated red glow overlay (northern lights style) */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(220, 40, 60, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 60% 70%, rgba(255, 80, 120, 0.10) 0%, transparent 70%);
+  opacity: 0.85;
+  filter: blur(18px);
+  animation: redGlowPulse 3.5s ease-in-out infinite;
+  transition: opacity 0.5s;
+}
+
+@keyframes redGlowPulse {
+  0% {
+    opacity: 0.45;
+    filter: blur(12px);
+  }
+  40% {
+    opacity: 1;
+    filter: blur(32px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(32px);
+  }
+  100% {
+    opacity: 0.45;
+    filter: blur(12px);
+  }
+}
+body, html {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow-x: hidden;
+  background: 
+    radial-gradient(ellipse at 15% 20%, rgba(139, 38, 53, 0.25) 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 80%, rgba(45, 0, 80, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(220, 20, 60, 0.12) 0%, transparent 60%),
+    linear-gradient(135deg, 
+      #050008 0%, 
+      #080315 15%, 
+      #12081f 25%,
+      #2a0f1f 40%,
+      #10041f 55%,
+      #3d1028 70%,
+      #0d0618 85%,
+      #080012 100%
+    );
+  background-attachment: fixed;
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Floating Particles Background Effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, #dc143c, transparent),
+    radial-gradient(2px 2px at 60% 70%, #8b5cf6, transparent),
+    radial-gradient(1px 1px at 50% 50%, #ff1744, transparent),
+    radial-gradient(1px 1px at 80% 10%, #c2185b, transparent),
+    radial-gradient(2px 2px at 90% 60%, #6a1b9a, transparent),
+    radial-gradient(1px 1px at 15% 90%, #d81b60, transparent),
+    radial-gradient(2px 2px at 35% 40%, #7b1fa2, transparent),
+    radial-gradient(1px 1px at 70% 25%, #e91e63, transparent);
+  background-size: 300px 300px;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px, 200px 150px, 250px 280px, 110px 180px, 180px 50px;
+  animation: floatParticles 40s linear infinite;
+  opacity: 0.6;
+}
+
+/* Shooting Stars Effect */
+.shooting-star {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 23, 68, 1) 0%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 8px rgba(255, 23, 68, 0.8),
+    0 0 16px rgba(255, 23, 68, 0.5);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  animation: shootingStar 3s linear infinite;
+}
+
+
+@keyframes floatParticles {
+  0% { 
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+  25% { 
+    transform: translateY(-25px) translateX(15px);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateY(-50px) translateX(-10px);
+    opacity: 0.5;
+  }
+  75% { 
+    transform: translateY(-25px) translateX(-20px);
+    opacity: 0.7;
+  }
+  100% { 
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0px;
+  padding: 0rem;
+  position: relative;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #1a1a2e;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #f9f9f9;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 8px rgb(238, 90, 238);
+}
+
+
+
+/* Removed duplicate body selector for clarity */
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+
+
+
+/* Additional global styling for consistency */
+* {
+  box-sizing: border-box;
+}
+
+input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Mobile Media Queries for General App Layout */
+@media (max-width: 768px) {
+  body, html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 2.2em;
+  }
+
+  h2 {
+    font-size: 1.8em;
+  }
+
+  h3 {
+    font-size: 1.4em;
+  }
+
+  button {
+    padding: 0.7em 1.3em;
+    font-size: 0.95em;
+    border-radius: 10px;
+  }
+
+  /* Touch-friendly tap targets */
+  a, button, input, select, textarea {
+    min-height: 44px;
+  }
+
+  /* Prevent text size adjustment on iOS */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Smooth scrolling on mobile */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 480px) {
+  body, html {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  h3 {
+    font-size: 1.2em;
+  }
+
+  button {
+    padding: 0.65em 1.2em;
+    font-size: 0.9em;
+  }
+
+  /* Extra padding on mobile for better touch targets */
+  a, button {
+    min-height: 48px;
+  }
+}
+
+/* Landscape orientation adjustments for phones */
+@media (max-width: 768px) and (orientation: landscape) {
+  body, html {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+}
