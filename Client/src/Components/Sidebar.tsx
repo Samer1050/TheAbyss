@@ -68,9 +68,20 @@ function Sidebar({ open, setOpen }: SidebarProps) {
    <aside className={`sidebar${open ? ' open' : ''}`}>
     <nav>
      <ul>
+      <li></li>
       <li>
        <a href={loggedIn ? "/profile" : "/login"}>Profile</a><span style={{ marginLeft: '0.5rem', color: '#948e8eff' }}>{!loggedIn && '(account required!)'}</span>
       </li>
+      <li style={{ position: 'relative' }}>
+       <a href={loggedIn ? "/messages" : "/login"} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+        Messages
+        {loggedIn && (
+         <span style={{ background: '#e23f6f', color: '#fff', padding: '0.12rem 0.45rem', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 }}>3</span>
+        )}
+       </a>
+       <span style={{ marginLeft: '0.5rem', color: '#948e8eff' }}>{!loggedIn && '(account required!)'}</span>
+      </li>
+      <li></li>
       <li style={{ position: 'relative' }}>
        <a
         href={loggedIn ? "/marketplace" : "/login"}
@@ -136,7 +147,10 @@ function Sidebar({ open, setOpen }: SidebarProps) {
        <span style={{ marginLeft: '0.5rem', color: '#948e8eff' }}>{!loggedIn && '(account required!)'}</span>
       </li>
       <li>
+       <a href={loggedIn ? "/about" : "/login"}>About</a><span style={{ marginLeft: '0.5rem', color: '#948e8eff' }}>{!loggedIn && '(account required!)'}</span>
       </li>
+      <li></li>
+      <li></li>
       <li>
        {loggedIn && <button className="logout-btn" onClick={() => logout(currentUser?.id)}>Logout</button>}
       </li>

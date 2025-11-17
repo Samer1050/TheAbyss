@@ -21,9 +21,9 @@
 	list-style: none;
 	padding: 0;
 	margin: 0;
-}
-.sidebar nav ul li {
-	margin-bottom: 2rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
 }
 .sidebar nav ul li a {
 	color: #ffffff;
@@ -126,9 +126,7 @@
 		padding: 1.5rem 0.75rem;
 	}
 
-	.sidebar nav ul li {
-		margin-bottom: 1.5rem;
-	}
+	.sidebar nav ul { gap: 1.5rem; }
 
 	.sidebar nav ul li a {
 		font-size: 1.1rem;
@@ -147,9 +145,7 @@
 		padding: 1.25rem 0.5rem;
 	}
 
-	.sidebar nav ul li {
-		margin-bottom: 1.25rem;
-	}
+	.sidebar nav ul { gap: 1.25rem; }
 
 	.sidebar nav ul li a {
 		font-size: 1rem;
