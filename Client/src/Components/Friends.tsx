@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import '../Styles/Friends.css';
 // Inline SVG for message icon
 const MessageIcon = ({ color = "#fff", size = 20 }) => (
@@ -18,6 +18,7 @@ interface Friend {
 export default function Friends() {
  const [isExpanded, setIsExpanded] = useState(false);
  const [currentUsername, setCurrentUsername] = useState('');
+ const containerRef = useRef<HTMLDivElement | null>(null);
 
  // Get current user's username from token
  useEffect(() => {
@@ -31,6 +32,26 @@ export default function Friends() {
    }
   }
  }, []);
+
+ // Close the friends panel when clicking or touching outside of it
+ useEffect(() => {
+  if (!isExpanded) return;
+
+  const handleOutsideClick = (event: MouseEvent | TouchEvent) => {
+   const target = event.target as Node | null;
+   if (containerRef.current && target && !containerRef.current.contains(target)) {
+    setIsExpanded(false);
+   }
+  };
+
+  document.addEventListener('mousedown', handleOutsideClick);
+  document.addEventListener('touchstart', handleOutsideClick);
+
+  return () => {
+   document.removeEventListener('mousedown', handleOutsideClick);
+   document.removeEventListener('touchstart', handleOutsideClick);
+  };
+ }, [isExpanded]);
 
  // Theme-based friends based on username
  const defaultPfp = 'https://www.gravatar.com/avatar?d=mp';
@@ -87,7 +108,7 @@ export default function Friends() {
  const offlineFriends = friends.filter(f => !f.isOnline);
 
  return (
-  <div className={`friends-container ${isExpanded ? 'expanded' : ''}`}>
+  <div ref={containerRef} className={`friends-container ${isExpanded ? 'expanded' : ''}`}>
    {/* Expanded Friends List */}
    {isExpanded && (
     <div className="friends-list">
